@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockforge Chess</title>
+<link rel="stylesheet" href="chess.css">
+</head>
+<body>
+
+<header>
+    <h1>♞ BLOCKFORGE CHESS</h1>
+    <span class="version">V0.7 BETA</span>
+</header>
+
+<div class="layout">
+
+<nav>
+    <h2>Play Chess</h2>
+
+<script type="module">
+try {
+    await import("./accounts.js");
+    await import("./dashboard.js");
+} catch (error) {
+    document.getElementById("bf-gate").textContent =
+        "Loading error: " + error.message;
+}
+</script>
+    <label>Game Mode</label>
+    <select id="mode">
+        <option value="bot">Play Bot</option>
+        <option value="local">Local Multiplayer</option>
+    </select>
+
+    <label>Choose Bot</label>
+    <select id="bots"></select>
+
+    <div id="bot-description"></div>
+
+    <label>Play As</label>
+    <select id="color">
+        <option value="w">White</option>
+        <option value="b">Black</option>
+        <option value="random">Random</option>
+    </select>
+
+    <label>Time Control</label>
+    <select id="time">
+        <option value="0">Unlimited</option>
+        <option value="60">1 Minute</option>
+        <option value="180">3 Minutes</option>
+        <option value="300">5 Minutes</option>
+        <option value="600">10 Minutes</option>
+        <option value="900">15 Minutes</option>
+        <option value="1800">30 Minutes</option>
+    </select>
+
+    <button id="start" class="primary">
+        Start Match
+    </button>
+
+    <button id="undo">Undo Move</button>
+    <button id="flip">Flip Board</button>
+
+    <label>Board Theme</label>
+    <select id="theme">
+        <option value="classic">Classic</option>
+        <option value="purple">Royal Purple</option>
+        <option value="wood">Wood</option>
+        <option value="midnight">Midnight</option>
+        <option value="ocean">Ocean</option>
+        <option value="gray">Obsidian</option>
+    </select>
+</nav>
+
+<main>
+    <div class="player">
+        <span id="top-name">Black</span>
+        <span class="clock" id="top-clock">∞</span>
+    </div>
+
+    <div id="board"></div>
+
+    <div class="player">
+        <span id="bottom-name">White</span>
+        <span class="clock" id="bottom-clock">∞</span>
+    </div>
+</main>
+
+<aside>
+    <h2>Current Match</h2>
+    <div id="status">Loading...</div>
+
+    <h3>Move History</h3>
+    <div id="history"></div>
+
+    <button id="copy">Copy PGN</button>
+    <button id="resign">Resign</button>
+
+    <div id="engine-status">
+        Engine not started
+    </div>
+</aside>
+
+</div>
+
+<dialog id="promotion">
+    <h2>Choose Promotion</h2>
+    <div class="promotion-options">
+        <button data-promotion="q">Queen</button>
+        <button data-promotion="r">Rook</button>
+        <button data-promotion="b">Bishop</button>
+        <button data-promotion="n">Knight</button>
+    </div>
+    <button id="cancel-promotion">Cancel</button>
+</dialog>
+
+<footer>
+    Powered by Chess.js and Stockfish.
+    Bot ratings are estimated difficulty targets.
+    <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.2">
+        Stockfish source and GPL license
+    </a>
+    <a href="https://github.com/lichess-org/lila">
+        Chess piece artwork
+    </a>
+</footer>
+
+
+<style>
+body:not(.bf-ready)>:not(#bf-gate):not(script):not(style) {
+    display: none !important;
+}
+</style>
+
+<div id="bf-gate" style="padding:24px;color:white">
+    Connecting to Blockforge Chess…
+</div>
+
+<script type="module" src="accounts.js"></script>
+
+
+</body>
+</html>
